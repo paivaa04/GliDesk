@@ -1,15 +1,21 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Identity;
 using GlideskAPI.Data;
+using GlideskAPI.Services;
+using GlideskAPI.Interfaces;
+using GlideskAPI.Models;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
 var configuration = builder.Configuration;
 
-
+// Controllers
 builder.Services.AddControllers();
+
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -19,10 +25,9 @@ builder.Services.AddSwaggerGen(c =>
         Version = "BETA"
     });
 
-    
     c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
     {
-        Description = "JWT Authorization header usando o esquema Bearer. \r\n\r\n Exemplo: 'Bearer 12345abcdef'",
+        Description = "JWT Authorization header usando o esquema Bearer.\r\n\r\nExemplo: 'Bearer 12345abcdef'",
         Name = "Authorization",
         In = Microsoft.OpenApi.Models.ParameterLocation.Header,
         Type = Microsoft.OpenApi.Models.SecuritySchemeType.ApiKey,
@@ -40,29 +45,46 @@ builder.Services.AddSwaggerGen(c =>
                     Id = "Bearer"
                 }
             },
-            new string[] {}
+            Array.Empty<string>()
         }
     });
 });
 
-
 // CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("DefaultCorsPolicy", p =>
-        p.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+    options.AddPolicy("DefaultCorsPolicy", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
 });
 
 // DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+    options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"))
 );
 
 
+// Dependency Injection
+
+
+// Auth / JWT
+builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+
+// Chamados
+builder.Services.AddScoped<IChamadoService, ChamadoService>();
+
+
 // JWT Authentication
+
+
 var jwtSection = configuration.GetSection("Jwt");
-var secret = jwtSection.GetValue<string>("Secret");
-var key = Encoding.ASCII.GetBytes(secret ?? throw new InvalidOperationException("JWT secret not configured"));
+var secret = jwtSection.GetValue<string>("Secret")
+    ?? throw new InvalidOperationException("JWT secret not configured");
+
+var key = Encoding.ASCII.GetBytes(secret);
 
 builder.Services.AddAuthentication(options =>
 {
@@ -87,7 +109,10 @@ builder.Services.AddAuthentication(options =>
 
 var app = builder.Build();
 
-// Middlewares
+
+// Middleware pipeline
+
+
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
@@ -96,7 +121,9 @@ app.UseSwaggerUI(c =>
 });
 
 app.UseHttpsRedirection();
+
 app.UseCors("DefaultCorsPolicy");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
