@@ -7,11 +7,6 @@
       "type": "mssql",
       "connectionId": "ConnectionStrings:DatabaseConnection1"
     },
-    "mssql1": {
-      "type": "mssql",
-      "connectionId": "ConnectionStrings:DatabaseConnection",
-      "dynamicId": null
-    },
     "mssql3": {
       "type": "mssql",
       "connectionId": "ConnectionStrings:AzureDatabaseConnection"
