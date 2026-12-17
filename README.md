@@ -201,7 +201,7 @@ O cadastro público cria sempre o perfil Usuário. Para promover alguém, altere
 ## 👤 Autor
 
 **Matheus Emanuel de Paiva**  
-Desenvolvedor Back-End & Mobile  || Estudante de Análise e Desenvolvimento de Sistemas na UNIP, atualmente no 4º semestre (previsão para conclusão em Junho/26).
+Desenvolvedor Back-End Júnior | Formado em Análise e Desenvolvimento de Sistemas | Cursando Especialização em Engenharia de Software (conclusão prevista para junho/2027)
   
 
 ---
