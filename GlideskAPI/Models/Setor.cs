@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace GlideskAPI.Models
 {
@@ -8,7 +8,7 @@ namespace GlideskAPI.Models
 
         public string Nome { get; set; } = string.Empty;
 
-        public string Descricao { get; set; } = string.Empty;
+        public string? Descricao { get; set; }
 
         public ICollection<Categoria> Categorias { get; set; } = new List<Categoria>();
     }

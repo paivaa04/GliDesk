@@ -1,35 +1,29 @@
-﻿using GlideskAPI.Data;
+using GlideskAPI.Configuration;
 using GlideskAPI.DTO;
-using GlideskAPI.Models;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.IdentityModel.Tokens;
-using System;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
 using GlideskAPI.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace GlideskAPI.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [EnableRateLimiting(RateLimitPolicies.Auth)]
     public class AuthController(IAuthService authService) : ControllerBase
     {
         private readonly IAuthService _authService = authService;
 
         [HttpPost("register")]
-        public IActionResult Register(UsuarioCadastroDTO dto)
+        public async Task<IActionResult> Register(UsuarioCadastroDTO dto, CancellationToken ct)
         {
-            var user = _authService.Register(dto);
+            var user = await _authService.RegisterAsync(dto, ct);
             return Created("", new { user.Id, user.Email, user.Nome });
         }
 
         [HttpPost("login")]
-        public IActionResult Login(UsuarioLoginDTO dto)
+        public async Task<IActionResult> Login(UsuarioLoginDTO dto, CancellationToken ct)
         {
-            var resp = _authService.Login(dto);
+            var resp = await _authService.LoginAsync(dto, ct);
             return Ok(resp);
         }
     }

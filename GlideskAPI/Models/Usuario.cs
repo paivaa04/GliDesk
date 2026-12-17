@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+using GlideskAPI.Enums;
 
 namespace GlideskAPI.Models
 {
@@ -8,12 +7,12 @@ namespace GlideskAPI.Models
         public int Id { get; set; }
         public string Nome { get; set; } = string.Empty;
         public string UserCode { get; set; } = string.Empty;
-        public string CPF { get; set; } = string.Empty;
+        public string? CPF { get; set; }
         public string Email { get; set; } = string.Empty;
         public string PasswordHash { get; set; } = string.Empty;
-        public string Telefone { get; set; } = string.Empty;
+        public string? Telefone { get; set; }
 
-        public int TipoUsuario { get; set; } // 1=User,2=Atendente,3=Supervisor,4=Admin
+        public TipoUsuario TipoUsuario { get; set; } = TipoUsuario.Usuario;
         public bool IsActive { get; set; } = true;
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

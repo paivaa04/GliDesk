@@ -1,8 +1,13 @@
-﻿namespace GlideskAPI.DTO
+using System.ComponentModel.DataAnnotations;
+
+namespace GlideskAPI.DTO
 {
     public class UsuarioLoginDTO
     {
-        public string Email { get; set; }
-        public string Senha { get; set; }
+        [Required, EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        [Required]
+        public string Senha { get; set; } = string.Empty;
     }
 }

@@ -1,29 +1,33 @@
-
+# Build
 bin/
 obj/
-*.user
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+
+# IDEs
+.vs/
+.idea/
+.vscode/
 *.suo
+*.user
 *.userosscache
 *.sln.docstates
 
+# Configuração local e segredos.
+# appsettings.json É versionado (sem segredos). Segredos ficam em User Secrets
+# (dotnet user-secrets) em desenvolvimento e em variáveis de ambiente / Azure em produção.
+appsettings.*.local.json
+*.env
+.env*
 
-.vs/
+# Perfis de publicação e dependências do Azure geradas pelo Visual Studio
+# (contêm IDs de assinatura e podem conter connection strings).
+**/Properties/PublishProfiles/
+**/Properties/ServiceDependencies/
+**/Properties/serviceDependencies*.json
 
-
-.idea/
-
-
-.vscode/
-
-
-Properties/launchSettings.json
-
-
-appsettings*.json
-
-
+# Logs e sistema operacional
 *.log
-
-
 .DS_Store
 Thumbs.db
