@@ -1,98 +1,62 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using GlideskAPI.Configuration;
 using GlideskAPI.Data;
 using GlideskAPI.DTO;
+using GlideskAPI.Exceptions;
 using GlideskAPI.Models;
 using Microsoft.AspNetCore.Authorization;
-using System.Xml;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-namespace GlideskAPI.Controllers 
-{ 
-[ApiController]
-[Route("api/[controller]")]
-public class SetoresController(AppDbContext ctx) : ControllerBase
+namespace GlideskAPI.Controllers
 {
-    private readonly AppDbContext _ctx = ctx;
-
-    [HttpGet]
-    public async Task<IActionResult> GetAll()
+    [ApiController]
+    [Route("api/[controller]")]
+    public class SetoresController(AppDbContext ctx) : ControllerBase
     {
-        try
+        private readonly AppDbContext _ctx = ctx;
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll(CancellationToken ct)
         {
             var setores = await _ctx.Setores
                 .AsNoTracking()
-                .ToListAsync();
+                .OrderBy(s => s.Nome)
+                .ToListAsync(ct);
 
             return Ok(setores);
         }
-        catch (Exception ex)
-        {
-            return StatusCode(500, new
-            {
-                message = "Erro interno ao consultar os setores.",
-                detail = ex.Message
-            });
-        }
-    }
 
-    [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetById(int id)
-    {
-        try
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id, CancellationToken ct)
         {
             var setor = await _ctx.Setores
                 .AsNoTracking()
-                .FirstOrDefaultAsync(s => s.Id == id);
-
-            if (setor == null)
-                return NotFound(new { message = "Setor não encontrado." });
+                .FirstOrDefaultAsync(s => s.Id == id, ct)
+                ?? throw new NotFoundException("Setor não encontrado.");
 
             return Ok(setor);
         }
-        catch (Exception ex)
+
+        /// <summary>Cria um setor. Restrito a supervisores e administradores.</summary>
+        [Authorize(Policy = AuthorizationPolicies.Gestao)]
+        [HttpPost]
+        public async Task<IActionResult> Create(SetorCriacaoDTO dto, CancellationToken ct)
         {
-            return StatusCode(500, new
-            {
-                message = "Erro interno ao buscar o setor.",
-                detail = ex.Message
-            });
-        }
-    }
+            var nome = dto.Nome.Trim();
 
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] SetorCriacaoDTO dto)
-    {
-        try
-        {
-            if (dto == null)
-                return BadRequest(new { message = "Dados inválidos." });
-
-            if (string.IsNullOrWhiteSpace(dto.Nome))
-                return BadRequest(new { message = "O nome do setor é obrigatório." });
-
-            var exists = await _ctx.Setores.AnyAsync(s => s.Nome == dto.Nome);
-            if (exists)
-                return Conflict(new { message = "Já existe um setor com esse nome." });
+            if (await _ctx.Setores.AnyAsync(s => s.Nome == nome, ct))
+                throw new ConflictException("Já existe um setor com esse nome.");
 
             var setor = new Setor
             {
-                Nome = dto.Nome.Trim(),
-                Descricao = dto.Descricao != null ? dto.Descricao.Trim() : string.Empty
+                Nome = nome,
+                Descricao = string.IsNullOrWhiteSpace(dto.Descricao) ? null : dto.Descricao.Trim()
             };
 
             _ctx.Setores.Add(setor);
-            await _ctx.SaveChangesAsync();
+            await _ctx.SaveChangesAsync(ct);
 
             return CreatedAtAction(nameof(GetById), new { id = setor.Id }, setor);
         }
-        catch (Exception ex)
-        {
-            return StatusCode(500, new
-            {
-                message = "Erro interno ao criar o setor.",
-                detail = ex.Message
-            });
-        }
     }
-}
 }

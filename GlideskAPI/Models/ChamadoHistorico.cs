@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace GlideskAPI.Models
 {
@@ -15,7 +15,7 @@ namespace GlideskAPI.Models
         public int? OldStatusId { get; set; }
         public int? NewStatusId { get; set; }
 
-        public string Comentario { get; set; } = string.Empty;
+        public string? Comentario { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }

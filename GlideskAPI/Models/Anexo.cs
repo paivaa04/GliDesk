@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace GlideskAPI.Models
 {
@@ -11,7 +11,7 @@ namespace GlideskAPI.Models
 
         public string FileName { get; set; } = string.Empty;
         public string FileUrl { get; set; } = string.Empty;
-        public string ContentType { get; set; } = string.Empty;
+        public string? ContentType { get; set; }
 
         public long? SizeBytes { get; set; }
 

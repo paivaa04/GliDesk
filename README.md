@@ -132,6 +132,49 @@ Este projeto representa minha evolução como desenvolvedor e minha preparação
 
 ---
 
+## ⚙️ Configuração e execução
+
+A API **não inicia** sem um segredo JWT de pelo menos 32 bytes. Nunca coloque segredos no `appsettings.json`.
+
+Em desenvolvimento (User Secrets):
+
+```bash
+cd GlideskAPI
+dotnet user-secrets set "Jwt:Secret" "<um-valor-aleatorio-com-32-ou-mais-caracteres>"
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<sua-connection-string>"
+dotnet run
+```
+
+Em produção (Azure App Service → Configuração), defina as variáveis de ambiente `Jwt__Secret` e `ConnectionStrings__DefaultConnection`.
+
+Configurações opcionais:
+
+| Chave | Padrão | Descrição |
+|-------|--------|-----------|
+| `Swagger__Enabled` | `false` | Exibe o Swagger fora do ambiente Development |
+| `Cors__AllowedOrigins__0` | vazio | Origem permitida para clientes web (o app Android não precisa) |
+| `RateLimiting__Auth__PermitLimit` | `10` | Tentativas de login/cadastro por minuto, por IP |
+| `Jwt__ExpiresIn` | `3600` | Validade do token, em segundos |
+
+Testes:
+
+```bash
+dotnet test
+```
+
+### Perfis de acesso
+
+| `TipoUsuario` | Perfil | Permissões |
+|---|---|---|
+| 1 | Usuário | Abre e acompanha os **próprios** chamados |
+| 2 | Atendente | Vê e altera **todos** os chamados |
+| 3 | Supervisor | Como Atendente, e também cadastra setores |
+| 4 | Admin | Como Supervisor |
+
+O cadastro público cria sempre o perfil Usuário. Para promover alguém, altere `Usuarios.TipoUsuario` no banco.
+
+---
+
 ## 🛣 Roadmap do Projeto
 
 ### ✔️ Concluído
@@ -158,7 +201,7 @@ Este projeto representa minha evolução como desenvolvedor e minha preparação
 ## 👤 Autor
 
 **Matheus Emanuel de Paiva**  
-Desenvolvedor Back-End & Mobile  || Estudante de Análise e Desenvolvimento de Sistemas na UNIP, atualmente no 4º semestre (previsão para conclusão em Junho/26).
+Desenvolvedor Back-End Júnior | Formado em Análise e Desenvolvimento de Sistemas | Cursando Especialização em Engenharia de Software (conclusão prevista para junho/2027)
   
 
 ---

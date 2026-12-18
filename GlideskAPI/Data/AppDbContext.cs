@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using GlideskAPI.Models;
 
 namespace GlideskAPI.Data
@@ -20,10 +20,10 @@ namespace GlideskAPI.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             
-            modelBuilder.Entity<StatusChamado>().ToTable("StatusChamado");   // :contentReference[oaicite:0]{index=0}
+            modelBuilder.Entity<StatusChamado>().ToTable("StatusChamado");
             modelBuilder.Entity<Setor>().ToTable("Setores");
-            modelBuilder.Entity<Prioridade>().ToTable("Prioridades");         // :contentReference[oaicite:1]{index=1}
-            modelBuilder.Entity<Categoria>().ToTable("Categorias");           // :contentReference[oaicite:2]{index=2}
+            modelBuilder.Entity<Prioridade>().ToTable("Prioridades");
+            modelBuilder.Entity<Categoria>().ToTable("Categorias");
             modelBuilder.Entity<ChamadoHistorico>().ToTable("ChamadoHistorico");
 
 

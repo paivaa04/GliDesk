@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36518.9
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlideskAPI", "GlideskAPI\GlideskAPI.csproj", "{5DF64B78-72F2-4B97-AA2F-475CAEA8798D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlideskAPI.Tests", "GlideskAPI.Tests\GlideskAPI.Tests.csproj", "{500B2259-A207-4F30-896F-1172566465D5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{5DF64B78-72F2-4B97-AA2F-475CAEA8798D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5DF64B78-72F2-4B97-AA2F-475CAEA8798D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5DF64B78-72F2-4B97-AA2F-475CAEA8798D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{500B2259-A207-4F30-896F-1172566465D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{500B2259-A207-4F30-896F-1172566465D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{500B2259-A207-4F30-896F-1172566465D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{500B2259-A207-4F30-896F-1172566465D5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
